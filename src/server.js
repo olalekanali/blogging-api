@@ -13,6 +13,11 @@ dotenv.config();
 app.use("/auth", authRoutes);
 app.use("/blogs", blogRoutes);
 
+
+app.get("/", (req, res) => {
+  res.send("Welcome to the Blogging Platform API");
+});
+
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {
   console.log("MongoDB connected");
